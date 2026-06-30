@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}ObjectList Debug {{ device_id }} - BACnet Flask Tool{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>ObjectList Debug Device {{ device_id }}</h2>
+
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <h3>Roh-Ausgabe von bacrp Property 76</h3>
+  <pre><code>{{ raw or "Keine Rohdaten gelesen." }}</code></pre>
+
+  <h3>Geparste Objekte</h3>
+  {% if parsed %}
+    <table>
+      <thead><tr><th>Object Type</th><th>Instanz</th></tr></thead>
+      <tbody>
+      {% for obj_type, instance in parsed %}
+        <tr><td>{{ obj_type }}</td><td>{{ instance }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Keine Objekte aus der ObjectList geparst.</p>
+  {% endif %}
+
+  <h3>IO-Fallback per Probe 0–31</h3>
+  {% if probed %}
+    <table>
+      <thead><tr><th>Object Type</th><th>Instanz</th></tr></thead>
+      <tbody>
+      {% for obj_type, instance in probed %}
+        <tr><td>{{ obj_type }}</td><td>{{ instance }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Keine IO-Punkte per Fallback-Probe gefunden.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <a href="{{ url_for('device_detail', device_id=device_id) }}">← Zurück zum Device</a>
+</section>
+{% endblock %}

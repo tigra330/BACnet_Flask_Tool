@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}BACnet Flask Tool{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>BACnet Flask Tool</h1>
+    <p>bacnet-stack Weboberfläche für Scan, EDE und IO</p>
+  </div>
+  <nav>
+    <a href="{{ url_for('index') }}">Start</a>
+    <a href="{{ url_for('devices') }}">Devices</a>
+  </nav>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <span>Interface: <strong>{{ config.iface }}</strong></span>
+  <span>Port: <strong>{{ config.port }}</strong></span>
+  <span>Stack: <strong>{{ config.stack_dir }}</strong></span>
+</footer>
+</body>
+</html>

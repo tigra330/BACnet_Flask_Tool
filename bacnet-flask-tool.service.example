@@ -1,0 +1,16 @@
+[Unit]
+Description=BACnet Flask Tool
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sascha
+WorkingDirectory=/home/sascha/bacnet_flask_tool
+Environment=FLASK_SECRET_KEY=change-me
+ExecStart=/home/sascha/bacnet_flask_tool/venv/bin/python /home/sascha/bacnet_flask_tool/app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Devices - BACnet Flask Tool{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="header-row">
+    <h2>Gefundene Devices</h2>
+    <form method="post" action="{{ url_for('scan') }}">
+      <button type="submit">Neu scannen</button>
+    </form>
+  </div>
+
+  {% if devices %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Device-ID</th>
+            <th>Name</th>
+            <th>IP</th>
+            <th>Port</th>
+            <th>MAC hex</th>
+            <th>APDU</th>
+            <th>Aktion</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in devices %}
+          <tr>
+            <td>{{ d.device_id }}</td>
+            <td>{{ d.object_name or "-" }}</td>
+            <td>{{ d.ip or "-" }}</td>
+            <td>{{ d.port or "-" }}</td>
+            <td><code>{{ d.mac_hex }}</code></td>
+            <td>{{ d.apdu }}</td>
+            <td><a class="button small" href="{{ url_for('device_detail', device_id=d.device_id) }}">Öffnen</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Noch keine Devices gespeichert. Starte zuerst einen Scan.</p>
+  {% endif %}
+</section>
+{% endblock %}

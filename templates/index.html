@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Start - BACnet Flask Tool{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Einstellungen</h2>
+  <form method="post" action="{{ url_for('settings') }}" class="grid-form">
+    <label>
+      bacnet-stack Verzeichnis
+      <input type="text" name="stack_dir" value="{{ config.stack_dir }}">
+    </label>
+    <label>
+      Interface
+      <input type="text" name="iface" value="{{ config.iface }}">
+    </label>
+    <label>
+      BACnet/IP Port
+      <input type="number" name="port" value="{{ config.port }}">
+    </label>
+    <label>
+      Scan Timeout Sekunden
+      <input type="number" name="scan_timeout" value="{{ config.scan_timeout }}">
+    </label>
+    <button type="submit">Einstellungen speichern</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Device-Scan</h2>
+  <p>Startet <code>bacwi -1</code> über den bacnet-stack und zeigt danach alle gefundenen BACnet/IP-Devices an.</p>
+  <form method="post" action="{{ url_for('scan') }}">
+    <button class="primary" type="submit">Scan starten</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Aktueller Stand</h2>
+  <p>Gespeicherte Devices nach letztem Scan: <strong>{{ devices|length }}</strong></p>
+  <a class="button" href="{{ url_for('devices') }}">Zur Geräteliste</a>
+</section>
+
+<section class="warn">
+  <h3>Hinweis</h3>
+  <p>Wenn Node-RED oder ein anderes BACnet-Tool Port 47808 belegt, kann es zu Problemen kommen. Prüfen mit:</p>
+  <pre><code>sudo ss -lunp | grep 47808</code></pre>
+</section>
+{% endblock %}
